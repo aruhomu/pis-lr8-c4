@@ -1,0 +1,2176 @@
+{
+  "configuration": {
+    "scope": "SoftwareSystem"
+  },
+  "description": "Модель C4 (ЛР № 8, ПІС). Автор: Мальковець Артем, ОІ-34",
+  "documentation": {},
+  "id": 1,
+  "lastModifiedDate": "2026-12-16T22:12:30Z",
+  "model": {
+    "deploymentNodes": [
+      {
+        "containerInstances": [
+          {
+            "containerId": "12",
+            "environment": "Production",
+            "id": "102",
+            "instanceId": 1,
+            "properties": {
+              "structurizr.dsl.identifier": "mobileInst"
+            },
+            "relationships": [
+              {
+                "description": "Читає й записує офлайн-карти, трек і чергу маркерів",
+                "destinationId": "103",
+                "id": "104",
+                "linkedRelationshipId": "52",
+                "sourceId": "102",
+                "technology": "SQL (SQLite)"
+              },
+              {
+                "description": "Викликає API: походи, згода, SOS; синхронізує маркери й трек",
+                "destinationId": "112",
+                "id": "113",
+                "linkedRelationshipId": "53",
+                "sourceId": "102",
+                "technology": "JSON/HTTPS (TLS 1.3)"
+              }
+            ],
+            "tags": "Container Instance"
+          },
+          {
+            "containerId": "13",
+            "environment": "Production",
+            "id": "103",
+            "instanceId": 1,
+            "properties": {
+              "structurizr.dsl.identifier": "localDbInst"
+            },
+            "tags": "Container Instance"
+          }
+        ],
+        "description": "Особистий смартфон туриста чи гіда з GNSS-модулем",
+        "environment": "Production",
+        "id": "101",
+        "instances": "1",
+        "name": "Смартфон користувача",
+        "properties": {
+          "structurizr.dsl.identifier": "4a3c2097-9f9b-49bc-9765-6f85239da3fc"
+        },
+        "tags": "Element,Deployment Node",
+        "technology": "Android 10+ / iOS 15+"
+      },
+      {
+        "children": [
+          {
+            "containerInstances": [
+              {
+                "containerId": "14",
+                "environment": "Production",
+                "id": "107",
+                "instanceId": 1,
+                "properties": {
+                  "structurizr.dsl.identifier": "webInst"
+                },
+                "relationships": [
+                  {
+                    "description": "Викликає API кабінету",
+                    "destinationId": "112",
+                    "id": "114",
+                    "linkedRelationshipId": "54",
+                    "sourceId": "107",
+                    "technology": "JSON/HTTPS (TLS 1.3)"
+                  }
+                ],
+                "tags": "Container Instance"
+              }
+            ],
+            "description": "Виконує односторінковий застосунок веб-кабінету",
+            "environment": "Production",
+            "id": "106",
+            "instances": "1",
+            "name": "Веб-браузер",
+            "properties": {
+              "structurizr.dsl.identifier": "3588e549-d40f-4cd0-9c3e-3b769eae1553"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Chrome, Firefox, Edge"
+          }
+        ],
+        "description": "Робоче місце модератора, представника нацпарку чи адміністратора",
+        "environment": "Production",
+        "id": "105",
+        "instances": "1",
+        "name": "Комп'ютер працівника",
+        "properties": {
+          "structurizr.dsl.identifier": "fc863cbd-b823-45bc-8632-8ca9aa4c5e6b"
+        },
+        "tags": "Element,Deployment Node",
+        "technology": "Windows / macOS"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "containerInstances": [
+                  {
+                    "containerId": "15",
+                    "environment": "Production",
+                    "id": "112",
+                    "instanceId": 1,
+                    "properties": {
+                      "structurizr.dsl.identifier": "apiInst"
+                    },
+                    "relationships": [
+                      {
+                        "description": "Читає й записує дані",
+                        "destinationId": "117",
+                        "id": "118",
+                        "linkedRelationshipId": "55",
+                        "sourceId": "112",
+                        "technology": "JDBC (протокол MySQL)"
+                      },
+                      {
+                        "description": "Читає й записує дані",
+                        "destinationId": "121",
+                        "id": "122",
+                        "linkedRelationshipId": "55",
+                        "sourceId": "112",
+                        "technology": "JDBC (протокол MySQL)"
+                      },
+                      {
+                        "description": "Зберігає й читає фото маркерів",
+                        "destinationId": "124",
+                        "id": "125",
+                        "linkedRelationshipId": "56",
+                        "sourceId": "112",
+                        "technology": "S3 API, HTTPS"
+                      }
+                    ],
+                    "tags": "Container Instance"
+                  }
+                ],
+                "description": "Docker-контейнер з JRE, у якому виконується Hike API",
+                "environment": "Production",
+                "id": "111",
+                "instances": "1",
+                "name": "Середовище виконання Java",
+                "properties": {
+                  "structurizr.dsl.identifier": "07886a55-c16d-4cc1-991c-1c70ec7e3678"
+                },
+                "tags": "Element,Deployment Node",
+                "technology": "Eclipse Temurin 21 (JRE)"
+              }
+            ],
+            "description": "Віртуальний сервер; два екземпляри на різних фізичних хостах (QR-02)",
+            "environment": "Production",
+            "id": "110",
+            "instances": "2",
+            "name": "Сервер застосунку",
+            "properties": {
+              "structurizr.dsl.identifier": "0b4d41c3-ef97-4a79-8c76-f8d78504448d"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Ubuntu 24.04 LTS, Docker"
+          },
+          {
+            "children": [
+              {
+                "containerInstances": [
+                  {
+                    "containerId": "33",
+                    "environment": "Production",
+                    "id": "117",
+                    "instanceId": 1,
+                    "properties": {
+                      "structurizr.dsl.identifier": "dbPrimary"
+                    },
+                    "tags": "Container Instance"
+                  }
+                ],
+                "description": "Основний екземпляр MySQL",
+                "environment": "Production",
+                "id": "116",
+                "instances": "1",
+                "name": "СКБД",
+                "properties": {
+                  "structurizr.dsl.identifier": "6388d905-86eb-488b-af7b-98e02e2941c3"
+                },
+                "tags": "Element,Deployment Node",
+                "technology": "MySQL 8.0 Community Server"
+              }
+            ],
+            "description": "Приймає всі записи; передає зміни репліці асинхронною binlog-реплікацією",
+            "environment": "Production",
+            "id": "115",
+            "instances": "1",
+            "name": "Сервер БД (основний)",
+            "properties": {
+              "structurizr.dsl.identifier": "aa45ee1f-849a-4c56-8af2-23bded2512cc"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Ubuntu 24.04 LTS"
+          },
+          {
+            "children": [
+              {
+                "containerInstances": [
+                  {
+                    "containerId": "33",
+                    "environment": "Production",
+                    "id": "121",
+                    "instanceId": 1,
+                    "properties": {
+                      "structurizr.dsl.identifier": "dbReplica"
+                    },
+                    "tags": "Container Instance"
+                  }
+                ],
+                "description": "Репліка MySQL лише для читання",
+                "environment": "Production",
+                "id": "120",
+                "instances": "1",
+                "name": "СКБД",
+                "properties": {
+                  "structurizr.dsl.identifier": "2ca37742-00d5-44ad-b51f-494cf503e2c7"
+                },
+                "tags": "Element,Deployment Node",
+                "technology": "MySQL 8.0 Community Server"
+              }
+            ],
+            "description": "Асинхронна репліка основного сервера; у разі відмови переводиться в основний режим",
+            "environment": "Production",
+            "id": "119",
+            "instances": "1",
+            "name": "Сервер БД (репліка)",
+            "properties": {
+              "structurizr.dsl.identifier": "d5cbf6a1-3053-420d-b979-9f26c21b53cf"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Ubuntu 24.04 LTS"
+          },
+          {
+            "containerInstances": [
+              {
+                "containerId": "34",
+                "environment": "Production",
+                "id": "124",
+                "instanceId": 1,
+                "properties": {
+                  "structurizr.dsl.identifier": "photoInst"
+                },
+                "tags": "Container Instance"
+              }
+            ],
+            "description": "Віртуальний сервер з MinIO для фото перешкод",
+            "environment": "Production",
+            "id": "123",
+            "instances": "1",
+            "name": "Сервер об'єктного сховища",
+            "properties": {
+              "structurizr.dsl.identifier": "81dc8fd5-1981-4602-bfe8-131da0a051d6"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Ubuntu 24.04 LTS, Docker"
+          }
+        ],
+        "description": "Дата-центр у ЄС: персональні дані й геолокація не залишають ЄС (CON-01, GDPR)",
+        "environment": "Production",
+        "id": "108",
+        "infrastructureNodes": [
+          {
+            "description": "Завершує TLS 1.3, роздає статичні файли веб-кабінету, розподіляє запити між екземплярами API, перевіряє їх стан",
+            "environment": "Production",
+            "id": "109",
+            "name": "Балансувальник навантаження",
+            "properties": {
+              "structurizr.dsl.identifier": "lb"
+            },
+            "relationships": [
+              {
+                "description": "Передає запити до працездатного екземпляра",
+                "destinationId": "112",
+                "id": "126",
+                "sourceId": "109",
+                "tags": "Relationship",
+                "technology": "HTTP"
+              }
+            ],
+            "tags": "Element,Infrastructure Node",
+            "technology": "nginx"
+          }
+        ],
+        "instances": "1",
+        "name": "Хмарний регіон ЄС",
+        "properties": {
+          "structurizr.dsl.identifier": "2ef10cc4-742c-4a15-beed-e4165bf03b05"
+        },
+        "tags": "Element,Deployment Node",
+        "technology": "Hetzner Cloud, Фалькенштайн (Німеччина)"
+      }
+    ],
+    "people": [
+      {
+        "description": "Планує походи, навігує маршрутом офлайн, керує згодою на передачу геолокації, надсилає сигнал SOS",
+        "id": "1",
+        "name": "Турист",
+        "properties": {
+          "structurizr.dsl.identifier": "tourist"
+        },
+        "relationships": [
+          {
+            "description": "Планує походи, навігує, надсилає сигнал SOS, керує згодою",
+            "destinationId": "11",
+            "id": "35",
+            "sourceId": "1",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Планує похід, навігує, створює маркери, надсилає сигнал SOS",
+            "destinationId": "12",
+            "id": "47",
+            "sourceId": "1",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Повідомляє про перешкоди на стежках, створюючи маркери з фото",
+        "id": "2",
+        "name": "Гід-контриб'ютор",
+        "properties": {
+          "structurizr.dsl.identifier": "guide"
+        },
+        "relationships": [
+          {
+            "description": "Повідомляє про перешкоди на стежках",
+            "destinationId": "11",
+            "id": "36",
+            "sourceId": "2",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Створює маркери перешкод із фото",
+            "destinationId": "12",
+            "id": "48",
+            "sourceId": "2",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Розглядає інциденти перешкод, схвалює або відхиляє їх",
+        "id": "3",
+        "name": "Модератор геоданих",
+        "properties": {
+          "structurizr.dsl.identifier": "moderator"
+        },
+        "relationships": [
+          {
+            "description": "Модерує інциденти перешкод",
+            "destinationId": "11",
+            "id": "37",
+            "sourceId": "3",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Модерує інциденти перешкод",
+            "destinationId": "14",
+            "id": "49",
+            "sourceId": "3",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Оформлює B2B-підписку й переглядає теплові карти завантаженості своєї території",
+        "id": "4",
+        "name": "Представник нацпарку",
+        "properties": {
+          "structurizr.dsl.identifier": "parkRep"
+        },
+        "relationships": [
+          {
+            "description": "Оформлює підписку, переглядає теплові карти",
+            "destinationId": "11",
+            "id": "38",
+            "sourceId": "4",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Оформлює підписку, переглядає теплові карти",
+            "destinationId": "14",
+            "id": "50",
+            "sourceId": "4",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Переглядає журнал аудиту передач точної геолокації",
+        "id": "5",
+        "name": "Адміністратор системи",
+        "properties": {
+          "structurizr.dsl.identifier": "admin"
+        },
+        "relationships": [
+          {
+            "description": "Переглядає журнал аудиту передач",
+            "destinationId": "11",
+            "id": "39",
+            "sourceId": "5",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Переглядає журнал аудиту",
+            "destinationId": "14",
+            "id": "51",
+            "sourceId": "5",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Person"
+      }
+    ],
+    "softwareSystems": [
+      {
+        "description": "Приймає SOS-повідомлення з координатами туриста й повертає номер звернення",
+        "documentation": {},
+        "id": "6",
+        "name": "ІС ДСНС",
+        "properties": {
+          "structurizr.dsl.identifier": "dsns"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Постачає швидкість вітру, опади й температуру для коригування прогнозу",
+        "documentation": {},
+        "id": "7",
+        "name": "Погодний API (OpenWeather)",
+        "properties": {
+          "structurizr.dsl.identifier": "weather"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Постачає картографічні й рельєфні дані маршрутів",
+        "documentation": {},
+        "id": "8",
+        "name": "OpenStreetMap",
+        "properties": {
+          "structurizr.dsl.identifier": "osm"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Проводить оплату підписок і повідомляє результат",
+        "documentation": {},
+        "id": "9",
+        "name": "Платіжний шлюз (Stripe)",
+        "properties": {
+          "structurizr.dsl.identifier": "payment"
+        },
+        "relationships": [
+          {
+            "description": "Повідомляє результат оплати",
+            "destinationId": "11",
+            "id": "44",
+            "sourceId": "9",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Надсилає подію про результат оплати",
+            "destinationId": "15",
+            "id": "61",
+            "sourceId": "9",
+            "tags": "Relationship",
+            "technology": "Webhook, JSON/HTTPS"
+          },
+          {
+            "description": "Надсилає подію про результат оплати",
+            "destinationId": "19",
+            "id": "66",
+            "sourceId": "9",
+            "tags": "Relationship",
+            "technology": "Webhook, JSON/HTTPS"
+          }
+        ],
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Доставляє push-сповіщення на смартфони користувачів",
+        "documentation": {},
+        "id": "10",
+        "name": "Служба push-сповіщень (Firebase Cloud Messaging)",
+        "properties": {
+          "structurizr.dsl.identifier": "push"
+        },
+        "relationships": [
+          {
+            "description": "Доставляє push-сповіщення",
+            "destinationId": "1",
+            "id": "46",
+            "properties": {
+              "structurizr.dsl.identifier": "pushToTourist"
+            },
+            "sourceId": "10",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Доставляє push-сповіщення",
+            "destinationId": "12",
+            "id": "63",
+            "sourceId": "10",
+            "tags": "Relationship,Async",
+            "technology": "FCM"
+          }
+        ],
+        "tags": "Element,Software System,External"
+      },
+      {
+        "containers": [
+          {
+            "description": "Офлайн-карти й навігація, планування походу, створення маркерів перешкод, згода на передачу геолокації, сигнал SOS; фонова синхронізація",
+            "documentation": {},
+            "id": "12",
+            "name": "Мобільний застосунок",
+            "properties": {
+              "structurizr.dsl.identifier": "mobile"
+            },
+            "relationships": [
+              {
+                "description": "Читає й записує офлайн-карти, трек і чергу маркерів",
+                "destinationId": "13",
+                "id": "52",
+                "sourceId": "12",
+                "tags": "Relationship",
+                "technology": "SQL (SQLite)"
+              },
+              {
+                "description": "Викликає API: походи, згода, SOS; синхронізує маркери й трек",
+                "destinationId": "15",
+                "id": "53",
+                "sourceId": "12",
+                "tags": "Relationship",
+                "technology": "JSON/HTTPS (TLS 1.3)"
+              },
+              {
+                "description": "Надсилає запити з JWT",
+                "destinationId": "16",
+                "id": "64",
+                "sourceId": "12",
+                "tags": "Relationship",
+                "technology": "JSON/HTTPS (TLS 1.3)"
+              }
+            ],
+            "tags": "Element,Container,Mobile",
+            "technology": "Dart, Flutter (Android, iOS)"
+          },
+          {
+            "description": "Офлайн-пакети карт, трек поточного походу, черга несинхронізованих маркерів",
+            "documentation": {},
+            "id": "13",
+            "name": "Локальне сховище пристрою",
+            "properties": {
+              "structurizr.dsl.identifier": "localDb"
+            },
+            "tags": "Element,Container,Database",
+            "technology": "SQLite, MBTiles"
+          },
+          {
+            "description": "Інтерфейс модератора, представника нацпарку й адміністратора: модерація, підписки, теплові карти, журнал аудиту",
+            "documentation": {},
+            "id": "14",
+            "name": "Веб-кабінет",
+            "properties": {
+              "structurizr.dsl.identifier": "web"
+            },
+            "relationships": [
+              {
+                "description": "Викликає API кабінету",
+                "destinationId": "15",
+                "id": "54",
+                "sourceId": "14",
+                "tags": "Relationship",
+                "technology": "JSON/HTTPS (TLS 1.3)"
+              },
+              {
+                "description": "Надсилає запити з JWT",
+                "destinationId": "16",
+                "id": "65",
+                "sourceId": "14",
+                "tags": "Relationship",
+                "technology": "JSON/HTTPS (TLS 1.3)"
+              }
+            ],
+            "tags": "Element,Container,Browser",
+            "technology": "TypeScript, React (SPA)"
+          },
+          {
+            "components": [
+              {
+                "description": "Перевіряє JWT і роль користувача для кожного запиту; видає токен після входу (UC-01)",
+                "documentation": {},
+                "group": "Шар представлення",
+                "id": "16",
+                "name": "Фільтр безпеки",
+                "properties": {
+                  "structurizr.dsl.identifier": "security"
+                },
+                "relationships": [
+                  {
+                    "description": "Перевіряє облікові дані під час входу",
+                    "destinationId": "24",
+                    "id": "67",
+                    "sourceId": "16",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Передає автентифіковані запити SOS і згод",
+                    "destinationId": "17",
+                    "id": "68",
+                    "sourceId": "16",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Передає автентифіковані запити мобільного застосунку",
+                    "destinationId": "18",
+                    "id": "69",
+                    "sourceId": "16",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Передає автентифіковані запити кабінету",
+                    "destinationId": "19",
+                    "id": "70",
+                    "sourceId": "16",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Security, JWT"
+              },
+              {
+                "description": "REST-ендпоінти сигналу SOS, тимчасового дозволу та згоди на передачу геолокації",
+                "documentation": {},
+                "group": "Шар представлення",
+                "id": "17",
+                "name": "Контролер SOS і згод",
+                "properties": {
+                  "structurizr.dsl.identifier": "sosController"
+                },
+                "relationships": [
+                  {
+                    "description": "Ініціює передачу SOS (надіслатиSOS)",
+                    "destinationId": "20",
+                    "id": "71",
+                    "sourceId": "17",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Передає надання чи відкликання згоди й відповідь на запит дозволу",
+                    "destinationId": "21",
+                    "id": "72",
+                    "sourceId": "17",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Web MVC"
+              },
+              {
+                "description": "REST-ендпоінти маршрутів, прогнозу, офлайн-пакетів і синхронізації маркерів для мобільного застосунку",
+                "documentation": {},
+                "group": "Шар представлення",
+                "id": "18",
+                "name": "Контролер походів і маркерів",
+                "properties": {
+                  "structurizr.dsl.identifier": "mobileController"
+                },
+                "relationships": [
+                  {
+                    "description": "Запитує маршрути, прогноз і офлайн-пакети",
+                    "destinationId": "23",
+                    "id": "73",
+                    "sourceId": "18",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Передає синхронізовані маркери з фото",
+                    "destinationId": "22",
+                    "id": "74",
+                    "sourceId": "18",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Web MVC"
+              },
+              {
+                "description": "REST-ендпоінти модерації, підписок, теплових карт і журналу аудиту; приймає webhook платіжного шлюзу",
+                "documentation": {},
+                "group": "Шар представлення",
+                "id": "19",
+                "name": "Контролер кабінету",
+                "properties": {
+                  "structurizr.dsl.identifier": "cabinetController"
+                },
+                "relationships": [
+                  {
+                    "description": "Передає рішення модератора",
+                    "destinationId": "22",
+                    "id": "75",
+                    "sourceId": "19",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Оформлює підписку, обробляє результат оплати",
+                    "destinationId": "24",
+                    "id": "76",
+                    "sourceId": "19",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Запитує теплові карти й журнал аудиту",
+                    "destinationId": "25",
+                    "id": "77",
+                    "sourceId": "19",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Web MVC"
+              },
+              {
+                "description": "Координує UC-10: реєстрація звернення, перевірка підстави, передача, аудит, закриття",
+                "documentation": {},
+                "group": "Шар застосунку й домену",
+                "id": "20",
+                "name": "КеруванняSOS",
+                "properties": {
+                  "structurizr.dsl.identifier": "sosService"
+                },
+                "relationships": [
+                  {
+                    "description": "Підтверджує правову підставу передачі (UC-11)",
+                    "destinationId": "21",
+                    "id": "78",
+                    "sourceId": "20",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Читає активний похід, зберігає звернення, додає запис аудиту",
+                    "destinationId": "26",
+                    "id": "79",
+                    "sourceId": "20",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Передає звернення через ІСлужбаЕкстреноїПередачі",
+                    "destinationId": "28",
+                    "id": "80",
+                    "sourceId": "20",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Сповіщає туриста про затримку чи передачу",
+                    "destinationId": "29",
+                    "id": "81",
+                    "sourceId": "20",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Service"
+              },
+              {
+                "description": "Реалізує UC-11 і UC-09: перевіряє чинну згоду, запитує тимчасовий дозвіл, надає й відкликає згоду",
+                "documentation": {},
+                "group": "Шар застосунку й домену",
+                "id": "21",
+                "name": "СервісПравовоїПідстави",
+                "properties": {
+                  "structurizr.dsl.identifier": "legalService"
+                },
+                "relationships": [
+                  {
+                    "description": "Читає й зберігає згоди та тимчасові дозволи",
+                    "destinationId": "26",
+                    "id": "82",
+                    "sourceId": "21",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Запитує в туриста тимчасовий дозвіл",
+                    "destinationId": "29",
+                    "id": "83",
+                    "sourceId": "21",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Service"
+              },
+              {
+                "description": "Серверна частина UC-07 і UC-08: приймає маркери, групує їх в інциденти, модерація",
+                "documentation": {},
+                "group": "Шар застосунку й домену",
+                "id": "22",
+                "name": "КеруванняІнцидентами",
+                "properties": {
+                  "structurizr.dsl.identifier": "incidentService"
+                },
+                "relationships": [
+                  {
+                    "description": "Шукає найближчий інцидент, зберігає маркери й інциденти",
+                    "destinationId": "26",
+                    "id": "84",
+                    "sourceId": "22",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Зберігає фотодоказ маркера",
+                    "destinationId": "27",
+                    "id": "85",
+                    "sourceId": "22",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Сповіщає автора про реєстрацію й модерацію",
+                    "destinationId": "29",
+                    "id": "86",
+                    "sourceId": "22",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Service"
+              },
+              {
+                "description": "UC-03–UC-05: маршрути, офлайн-пакети, ML-прогноз часу з вагою спорядження й погодою",
+                "documentation": {},
+                "group": "Шар застосунку й домену",
+                "id": "23",
+                "name": "Сервіс планування походів",
+                "properties": {
+                  "structurizr.dsl.identifier": "planningService"
+                },
+                "relationships": [
+                  {
+                    "description": "Читає маршрути, зберігає походи й офлайн-пакети",
+                    "destinationId": "26",
+                    "id": "87",
+                    "sourceId": "23",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Отримує дані маршруту й рельєфу",
+                    "destinationId": "31",
+                    "id": "88",
+                    "sourceId": "23",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Отримує метеодані для прогнозу",
+                    "destinationId": "30",
+                    "id": "89",
+                    "sourceId": "23",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Service, ML-модель (ONNX Runtime)"
+              },
+              {
+                "description": "UC-01, UC-02: облікові записи, тарифи й підписки, перевірка доступу до аналітики (FR-14)",
+                "documentation": {},
+                "group": "Шар застосунку й домену",
+                "id": "24",
+                "name": "Сервіс облікових записів і підписок",
+                "properties": {
+                  "structurizr.dsl.identifier": "accountService"
+                },
+                "relationships": [
+                  {
+                    "description": "Читає облікові записи, тарифи й підписки",
+                    "destinationId": "26",
+                    "id": "90",
+                    "sourceId": "24",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Створює платіж",
+                    "destinationId": "32",
+                    "id": "91",
+                    "sourceId": "24",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Service"
+              },
+              {
+                "description": "UC-12, UC-13: знеособлені теплові карти в межах юрисдикції парку, перегляд журналу аудиту",
+                "documentation": {},
+                "group": "Шар застосунку й домену",
+                "id": "25",
+                "name": "Сервіс аналітики й аудиту",
+                "properties": {
+                  "structurizr.dsl.identifier": "analyticsService"
+                },
+                "relationships": [
+                  {
+                    "description": "Читає представлення v_heatmap_cell і v_audit_journal",
+                    "destinationId": "26",
+                    "id": "92",
+                    "sourceId": "25",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  },
+                  {
+                    "description": "Перевіряє активну підписку (FR-14)",
+                    "destinationId": "24",
+                    "id": "93",
+                    "sourceId": "25",
+                    "tags": "Relationship",
+                    "technology": "Виклик Java-методу (у процесі)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Service"
+              },
+              {
+                "description": "Реалізують ІРепозиторійSOS, ІРепозиторійПоходів, ІРепозиторійЗгод, ІРепозиторійІнцидентів, ІЖурналАудиту та репозиторії облікових записів і підписок (патерн Repository)",
+                "documentation": {},
+                "group": "Шар інфраструктури (адаптери)",
+                "id": "26",
+                "name": "Репозиторії MySQL",
+                "properties": {
+                  "structurizr.dsl.identifier": "repositories"
+                },
+                "relationships": [
+                  {
+                    "description": "Виконує SQL-запити",
+                    "destinationId": "33",
+                    "id": "94",
+                    "sourceId": "26",
+                    "tags": "Relationship",
+                    "technology": "JDBC (протокол MySQL)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring Data JPA, Hibernate"
+              },
+              {
+                "description": "Зберігає фотодокази маркерів і видає посилання photo_url",
+                "documentation": {},
+                "group": "Шар інфраструктури (адаптери)",
+                "id": "27",
+                "name": "Адаптер сховища фото",
+                "properties": {
+                  "structurizr.dsl.identifier": "photoAdapter"
+                },
+                "relationships": [
+                  {
+                    "description": "Завантажує й читає об'єкти фото",
+                    "destinationId": "34",
+                    "id": "95",
+                    "sourceId": "27",
+                    "tags": "Relationship",
+                    "technology": "S3 API, HTTPS"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "AWS SDK for Java (S3 API)"
+              },
+              {
+                "description": "Реалізує ІСлужбаЕкстреноїПередачі: формує повідомлення за регламентом ДСНС і викликає API ІС ДСНС (патерн Adapter)",
+                "documentation": {},
+                "group": "Шар інфраструктури (адаптери)",
+                "id": "28",
+                "name": "АдаптерІСДСНС",
+                "properties": {
+                  "structurizr.dsl.identifier": "dsnsAdapter"
+                },
+                "relationships": [
+                  {
+                    "description": "Передає SOS-повідомлення й отримує номер звернення",
+                    "destinationId": "6",
+                    "id": "96",
+                    "sourceId": "28",
+                    "tags": "Relationship",
+                    "technology": "JSON/HTTPS (TLS 1.3)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring RestClient"
+              },
+              {
+                "description": "Реалізує ІСповіщенняКористувача через Firebase Cloud Messaging",
+                "documentation": {},
+                "group": "Шар інфраструктури (адаптери)",
+                "id": "29",
+                "name": "Адаптер push-сповіщень",
+                "properties": {
+                  "structurizr.dsl.identifier": "pushAdapter"
+                },
+                "relationships": [
+                  {
+                    "description": "Надсилає push-сповіщення",
+                    "destinationId": "10",
+                    "id": "97",
+                    "sourceId": "29",
+                    "tags": "Relationship,Async",
+                    "technology": "FCM HTTP v1 API, HTTPS"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Firebase Admin SDK"
+              },
+              {
+                "description": "Реалізує ІПогоднийСервіс: отримує метеодані OpenWeather (QR-07)",
+                "documentation": {},
+                "group": "Шар інфраструктури (адаптери)",
+                "id": "30",
+                "name": "Адаптер погодного API",
+                "properties": {
+                  "structurizr.dsl.identifier": "weatherAdapter"
+                },
+                "relationships": [
+                  {
+                    "description": "Запитує поточну погоду й прогноз",
+                    "destinationId": "7",
+                    "id": "98",
+                    "sourceId": "30",
+                    "tags": "Relationship",
+                    "technology": "REST, JSON/HTTPS"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring RestClient"
+              },
+              {
+                "description": "Реалізує ІКартографічнийСервіс: отримує дані маршрутів і рельєфу з OSM",
+                "documentation": {},
+                "group": "Шар інфраструктури (адаптери)",
+                "id": "31",
+                "name": "Адаптер OpenStreetMap",
+                "properties": {
+                  "structurizr.dsl.identifier": "osmAdapter"
+                },
+                "relationships": [
+                  {
+                    "description": "Запитує дані маршрутів і рельєфу",
+                    "destinationId": "8",
+                    "id": "99",
+                    "sourceId": "31",
+                    "tags": "Relationship",
+                    "technology": "Overpass API, HTTPS"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Spring RestClient"
+              },
+              {
+                "description": "Реалізує ІПлатіжнийСервіс: створює платежі Stripe і перевіряє підпис webhook",
+                "documentation": {},
+                "group": "Шар інфраструктури (адаптери)",
+                "id": "32",
+                "name": "Адаптер платіжного шлюзу",
+                "properties": {
+                  "structurizr.dsl.identifier": "paymentAdapter"
+                },
+                "relationships": [
+                  {
+                    "description": "Створює платіж підписки",
+                    "destinationId": "9",
+                    "id": "100",
+                    "sourceId": "32",
+                    "tags": "Relationship",
+                    "technology": "REST, JSON/HTTPS"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Stripe Java SDK"
+              }
+            ],
+            "description": "Серверна логіка всіх прецедентів: автентифікація, походи й прогноз, маркери та інциденти, згода, SOS, підписки, аналітика",
+            "documentation": {},
+            "id": "15",
+            "name": "Hike API",
+            "properties": {
+              "structurizr.dsl.identifier": "api"
+            },
+            "relationships": [
+              {
+                "description": "Читає й записує дані",
+                "destinationId": "33",
+                "id": "55",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "JDBC (протокол MySQL)"
+              },
+              {
+                "description": "Зберігає й читає фото маркерів",
+                "destinationId": "34",
+                "id": "56",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "S3 API, HTTPS"
+              },
+              {
+                "description": "Передає SOS-повідомлення й отримує номер звернення",
+                "destinationId": "6",
+                "id": "57",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "JSON/HTTPS (TLS 1.3)"
+              },
+              {
+                "description": "Запитує поточну погоду й прогноз для маршруту",
+                "destinationId": "7",
+                "id": "58",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "REST, JSON/HTTPS"
+              },
+              {
+                "description": "Запитує дані маршрутів і рельєфу",
+                "destinationId": "8",
+                "id": "59",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "Overpass API, HTTPS"
+              },
+              {
+                "description": "Створює платіж підписки",
+                "destinationId": "9",
+                "id": "60",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "REST, JSON/HTTPS"
+              },
+              {
+                "description": "Надсилає push-сповіщення",
+                "destinationId": "10",
+                "id": "62",
+                "sourceId": "15",
+                "tags": "Relationship,Async",
+                "technology": "FCM HTTP v1 API, HTTPS"
+              }
+            ],
+            "tags": "Element,Container",
+            "technology": "Java 21, Spring Boot 3 (модульний моноліт)"
+          },
+          {
+            "description": "16 таблиць, 3 представлення, 6 тригерів схеми ЛР № 4 (сховища D1–D8 ЛР № 3); журнал аудиту лише на додавання",
+            "documentation": {},
+            "id": "33",
+            "name": "База даних hike_monitoring",
+            "properties": {
+              "structurizr.dsl.identifier": "db"
+            },
+            "tags": "Element,Container,Database",
+            "technology": "MySQL 8.0, InnoDB"
+          },
+          {
+            "description": "Фотодокази маркерів перешкод (FR-06); у БД зберігається лише посилання photo_url",
+            "documentation": {},
+            "id": "34",
+            "name": "Сховище фото перешкод",
+            "properties": {
+              "structurizr.dsl.identifier": "photoStore"
+            },
+            "tags": "Element,Container,Database",
+            "technology": "MinIO (S3-сумісне об'єктне сховище)"
+          }
+        ],
+        "description": "Офлайн-навігація й планування походів із прогнозом часу, маркери перешкод, передача SOS до ДСНС за правовою підставою, теплові карти для нацпарків",
+        "documentation": {
+          "decisions": [
+            {
+              "content": "# 1. Архітектурний стиль: клієнт-сервер, модульний моноліт, порти й адаптери\n\nDate: 2026-12-16\n\n## Status\n\nAccepted\n\n## Context\n\nСистема має два типи клієнтів з різними умовами роботи: мобільний застосунок туриста й гіда, який має працювати без мережі (CON-02, QR-01), і веб-кабінет модератора, представника нацпарку й адміністратора. Домен один, а дані тісно пов'язані: 16 таблиць однієї схеми hike_monitoring (ЛР № 4) мають 19 зовнішніх ключів. Транзакційна узгодженість потрібна передусім для SOS: звернення, тимчасовий дозвіл і запис журналу аудиту мають бути узгодженими (CON-01, CON-03, тригер trg_audit_log_bi). Вимог незалежного масштабування чи розгортання окремих функцій різними командами в QR/CON немає. Логіка прецедентів у ЛР № 7 уже залежить лише від інтерфейсів репозиторіїв і адаптера ДСНС (патерни Repository та Adapter). Інтеграцій із зовнішніми системами п'ять, і кожну може бути замінено (наприклад, погодний сервіс, QR-07, DEP-01).\n\n## Decision\n\nРівень контейнерів: клієнт-серверна архітектура. Окремими контейнерами є мобільний застосунок (Flutter) зі своїм локальним сховищем, веб-кабінет (React SPA) і один серверний контейнер Hike API, що є модульним монолітом. Модулі Hike API відповідають групам прецедентів: SOS і згода, походи й прогноз, маркери й інциденти, облікові записи й підписки, аналітика. Взаємодія клієнтів із сервером синхронна (JSON/HTTPS), а сповіщення асинхронні, через службу push-сповіщень.\n\nРівень компонентів Hike API: шарова архітектура з інверсією залежностей (порти й адаптери). Шар представлення (фільтр безпеки, REST-контролери) звертається лише до шару застосунку й домену. Сервіси цього шару залежать тільки від портів-інтерфейсів ЛР № 7 (ІРепозиторій…, ІСлужбаЕкстреноїПередачі, ІСповіщенняКористувача). Шар інфраструктури реалізує ці порти: репозиторії MySQL, адаптери ІС ДСНС, FCM, OpenWeather, OpenStreetMap, Stripe і сховища фото. До бази даних і зовнішніх систем звертаються лише компоненти шару інфраструктури.\n\n## Alternatives\n\nМікросервіси (окремий SOS-сервіс, сервіс маркерів тощо) відхилено. Вони потребують розподілених транзакцій для зв'язки «звернення – дозвіл – аудит», окремих БД і складнішого моніторингу, а жодна вимога QR/CON їх не виправдовує. Доступність SOS (QR-02) досягається реплікацією всього моноліту (ADR-05).\n\nКласичний моноліт без меж модулів відхилено: модулі з явними межами дозволять у майбутньому виокремити, наприклад, модуль SOS в окремий сервіс.\n\nШари без інверсії залежностей відхилено: тоді логіка SOS залежала б від API ДСНС і драйвера MySQL, і її не можна було б тестувати без зовнішніх систем.\n\n## Consequences\n\nПереваги: одне розгортання, одна транзакція для SOS, простий моніторинг. Логіку прецедентів тестують із підставними адаптерами, а зовнішню систему замінюють новим адаптером без змін у сервісах.\n\nНедоліки: більше інтерфейсів і класів-перетворювачів. Масштабується лише весь API разом, тож збій у будь-якому модулі може вплинути на SOS. Цей ризик зменшують два екземпляри API (ADR-05).\n",
+              "date": "2026-12-15T22:00:00Z",
+              "format": "Markdown",
+              "id": "1",
+              "status": "Accepted",
+              "title": "Архітектурний стиль: клієнт-сервер, модульний моноліт, порти й адаптери"
+            },
+            {
+              "content": "# 2. Офлайн-перший мобільний клієнт із локальним сховищем SQLite\n\nDate: 2026-12-16\n\n## Status\n\nAccepted\n\n## Context\n\nНавігація й перегляд завантажених маршрутів мають працювати без стільникового зв'язку та інтернету (CON-02). Застосунок не повинен втрачати офлайн-карти й створені маркери після втрати з'єднання (QR-01). Маркери, створені офлайн, мають синхронізуватися не довше ніж за 5 с після відновлення з'єднання (QR-03, FR-07). У ЛР № 7 для цього введено інтерфейс ІЛокальнаЧергаМаркерів і клас КеруванняМаркерами на боці клієнта. Туристи користуються і Android-, і iOS-смартфонами.\n\n## Decision\n\nМобільний застосунок робимо нативним кросплатформним на Flutter (Dart), з окремим контейнером «Локальне сховище пристрою» (SQLite). У ньому лежать офлайн-пакети карт у форматі MBTiles (сховище D3), трек поточного походу (D5) і черга несинхронізованих маркерів. Синхронізація виконується фоновим завданням після відновлення мережі. Маркер ідентифікується UUID, згенерованим на пристрої (marker.client_uuid, AK1 у ЛР № 4), тому повторна відправка не створює дублікатів.\n\n## Alternatives\n\nВеб-застосунок (PWA) відхилено: обсяг кешу браузера обмежений, а сервіс-воркери менш надійно працюють у фоні, ніж нативні фонові завдання. Для карт площею в десятки км² цього недостатньо.\n\nДва окремі нативні застосунки (Kotlin і Swift) відхилено: подвоюються обсяг розробки й тестування.\n\n## Consequences\n\nПереваги: офлайн-функції не залежать від сервера, синхронізація ідемпотентна. Висококонтрастна тема (QR-06) задається один раз для обох платформ.\n\nНедоліки: дані на пристрої тимчасово розходяться з сервером, а розмір застосунку зростає разом з офлайн-пакетами. Якщо мережі немає, сигнал SOS до сервера не доходить; спосіб передачі для цього випадку залишається відкритим питанням TBD-01 ЛР № 1.\n",
+              "date": "2026-12-15T22:00:00Z",
+              "format": "Markdown",
+              "id": "2",
+              "status": "Accepted",
+              "title": "Офлайн-перший мобільний клієнт із локальним сховищем SQLite"
+            },
+            {
+              "content": "# 3. Синхронна передача SOS через адаптер ІС ДСНС із повторами\n\nDate: 2026-12-16\n\n## Status\n\nAccepted\n\n## Context\n\nУ UC-10 система має отримати від ІС ДСНС номер звернення й показати туристу результат: кроки 5–6 і 8 специфікації ЛР № 6. Якщо ІС ДСНС недоступна, туриста повідомляють про затримку, а передачу повторюють (виняток 5a). Діаграма послідовностей ЛР № 7 моделює це циклом loop з асинхронним повідомленням про затримку. Передача має шифруватися TLS 1.3 (QR-05). Модуль передачі SOS повинен мати доступність не нижче 99,9 % (QR-02).\n\n## Decision\n\nКеруванняSOS викликає АдаптерІСДСНС синхронно, через порт ІСлужбаЕкстреноїПередачі, і чекає номер звернення. Невдалі виклики повторюються з наростаючою затримкою, а туриста після першої невдачі сповіщають асинхронно через FCM. Канал до ІС ДСНС — HTTPS із TLS 1.3. Номер звернення, статус і запис аудиту зберігаються в одній транзакції MySQL.\n\n## Alternatives\n\nЧерга повідомлень (RabbitMQ або Redis Streams) з окремим обробником SOS відхилена. Вона додає два контейнери, а турист однаково має дочекатися номера звернення. Крім того, асинхронність змінила б порядок дій, узгоджений у ЛР № 6 і ЛР № 7. Доступність забезпечує реплікація API (ADR-05), а не черга.\n\n## Consequences\n\nПереваги: порядок дій на динамічній діаграмі C4 збігається з діаграмою послідовностей ЛР № 7, турист бачить номер звернення одразу, і немає додаткового брокера.\n\nНедоліки: потік обробки зайнятий на час повторів. Щоб це обмежити, кількість повторів у межах одного запиту обмежена, після чого звернення залишається у статусі «отримано» і повторюється плановим завданням.\n",
+              "date": "2026-12-15T22:00:00Z",
+              "format": "Markdown",
+              "id": "3",
+              "status": "Accepted",
+              "title": "Синхронна передача SOS через адаптер ІС ДСНС із повторами"
+            },
+            {
+              "content": "# 4. Незмінний журнал аудиту в MySQL: тригери й окремі права доступу\n\nDate: 2026-12-16\n\n## Status\n\nAccepted\n\n## Context\n\nЖурнал аудиту має бути захищеним від будь-яких змін і видалень, зокрема з боку адміністраторів і модераторів (QR-04, CON-03). Кожна передача точної геолокації має фіксуватися (FR-11) і бути можливою лише за правовою підставою (CON-01). У ЛР № 4 це вже частково забезпечено тригерами trg_audit_log_bi (перевірка підстави) і trg_audit_log_bu (заборона UPDATE).\n\n## Decision\n\nЖурнал аудиту зберігається в таблиці audit_log тієї ж бази hike_monitoring. Додаються два захисти. Перший: тригер BEFORE DELETE, що забороняє видалення. Другий: окремий обліковий запис MySQL для Hike API з правами лише INSERT і SELECT на audit_log. Адміністратор системи читає журнал тільки через представлення v_audit_journal у веб-кабінеті. Записи додає лише компонент «Репозиторії MySQL» (ІЖурналАудиту.додати).\n\n## Alternatives\n\nОкреме WORM-сховище або блокчейн-журнал відхилено: це ще один контейнер і інфраструктура, а вимогу незмінності для однієї таблиці можна виконати засобами СКБД.\n\nЗахист лише на рівні застосунку відхилено, бо він не захищає від прямого доступу до БД.\n\n## Consequences\n\nПереваги: правило перевіряється в самій БД незалежно від коду, а запис аудиту зберігається в одній транзакції зі зверненням.\n\nНедоліки: адміністратор СКБД із правами root технічно може обійти тригери, тож доступ root треба обмежити й журналювати на рівні сервера БД.\n",
+              "date": "2026-12-15T22:00:00Z",
+              "format": "Markdown",
+              "id": "4",
+              "status": "Accepted",
+              "title": "Незмінний журнал аудиту в MySQL: тригери й окремі права доступу"
+            },
+            {
+              "content": "# 5. Розгортання Production: два екземпляри API за балансувальником і репліка MySQL у регіоні ЄС\n\nDate: 2026-12-16\n\n## Status\n\nAccepted\n\n## Context\n\nМодуль передачі SOS повинен мати доступність не нижче 99,9 % (QR-02), тобто не більше ніж приблизно 8,8 години простою на рік. Передача координат має шифруватися TLS 1.3 (QR-05). Персональні дані й точна геолокація підпадають під GDPR (CON-01). Обмежень на використання хмари в CON немає.\n\n## Decision\n\nСистему розгортаємо в хмарному регіоні ЄС (Hetzner Cloud, Німеччина). Балансувальник nginx завершує TLS 1.3, роздає статичні файли веб-кабінету й розподіляє запити між двома екземплярами Hike API на окремих серверах, перевіряючи їхній стан. MySQL 8.0 працює на основному сервері з асинхронною реплікою на іншому сервері. У разі відмови основного сервера репліку переводять в основний режим. Фото зберігаються в MinIO на окремому сервері.\n\n## Alternatives\n\nОдин сервер відхилено: будь-яке оновлення чи збій робить SOS недоступним, і QR-02 не виконується.\n\nКластер Kubernetes відхилено: для двох екземплярів одного застосунку він надмірно складний, а вимоги автомасштабування немає.\n\n## Consequences\n\nПереваги: відмова чи оновлення одного екземпляра API не зупиняє SOS, а дані зберігаються в ЄС.\n\nНедоліки: вища вартість. Балансувальник стає єдиною точкою відмови, тому для нього використовують плаваючу IP-адресу. Перемикання на репліку БД виконується вручну, і в разі асинхронної реплікації можлива втрата останніх транзакцій.\n",
+              "date": "2026-12-15T22:00:00Z",
+              "format": "Markdown",
+              "id": "5",
+              "status": "Accepted",
+              "title": "Розгортання Production: два екземпляри API за балансувальником і репліка MySQL у регіоні ЄС"
+            }
+          ],
+          "sections": [
+            {
+              "content": "# Огляд архітектури\n\nМодель C4 інформаційної системи динамічного планування та моніторингу гірських походів (ЛР № 8 з дисципліни «Проєктування інформаційних систем»). Автор: Мальковець Артем, ОІ-34.\n\n## Подання\n\n- **Context:** системний контекст, 5 осіб і 5 зовнішніх систем.\n- **Containers:** 6 контейнерів (клієнт-сервер, модульний моноліт Hike API).\n- **Components:** 17 компонентів Hike API у трьох шарах (порти й адаптери).\n- **UC10:** динамічна діаграма прецедента UC-10 «Надіслати сигнал SOS».\n- **Deployment:** розгортання в середовищі Production.\n\n## Вимоги до якості, що визначили архітектуру\n\n| Вимога | Рішення |\n|---|---|\n| CON-02, QR-01, QR-03 | Офлайн-перший мобільний клієнт із SQLite (ADR-02) |\n| QR-02 | Два екземпляри Hike API за nginx, репліка MySQL (ADR-05) |\n| QR-04, CON-03 | Журнал аудиту лише на додавання (ADR-04) |\n| QR-05 | TLS 1.3 на балансувальнику й у каналі до ІС ДСНС |\n| QR-07 | Адаптер погодного API (ADR-01) |\n| CON-01 | СервісПравовоїПідстави, тригер trg_audit_log_bi, розміщення даних у ЄС |\n",
+              "filename": "\\01-oglyad.md",
+              "format": "Markdown",
+              "order": 1,
+              "title": ""
+            }
+          ]
+        },
+        "id": "11",
+        "name": "ІС планування та моніторингу гірських походів",
+        "properties": {
+          "structurizr.dsl.identifier": "hike"
+        },
+        "relationships": [
+          {
+            "description": "Передає SOS-повідомлення з координатами туриста",
+            "destinationId": "6",
+            "id": "40",
+            "sourceId": "11",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Отримує метеодані для прогнозу",
+            "destinationId": "7",
+            "id": "41",
+            "sourceId": "11",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Отримує картографічні й рельєфні дані",
+            "destinationId": "8",
+            "id": "42",
+            "sourceId": "11",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Ініціює оплату підписки",
+            "destinationId": "9",
+            "id": "43",
+            "sourceId": "11",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Надсилає сповіщення користувачам",
+            "destinationId": "10",
+            "id": "45",
+            "sourceId": "11",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Software System"
+      }
+    ]
+  },
+  "name": "ІС динамічного планування та моніторингу гірських походів",
+  "properties": {
+    "structurizr.inspection.error": "0",
+    "structurizr.inspection.model.relationship.technology": "info",
+    "structurizr.inspection.info": "17",
+    "structurizr.inspection.ignore": "0",
+    "structurizr.inspection.warning": "0"
+  },
+  "views": {
+    "componentViews": [
+      {
+        "containerId": "15",
+        "dimensions": {
+          "height": 4800,
+          "width": 7020
+        },
+        "elements": [
+          {
+            "id": "6",
+            "x": 1300,
+            "y": 4200
+          },
+          {
+            "id": "7",
+            "x": 4800,
+            "y": 4200
+          },
+          {
+            "id": "8",
+            "x": 4100,
+            "y": 4200
+          },
+          {
+            "id": "9",
+            "x": 6270,
+            "y": 4200
+          },
+          {
+            "id": "10",
+            "x": 100,
+            "y": 250
+          },
+          {
+            "id": "12",
+            "x": 2350,
+            "y": 250
+          },
+          {
+            "id": "14",
+            "x": 4450,
+            "y": 250
+          },
+          {
+            "id": "16",
+            "x": 3400,
+            "y": 850
+          },
+          {
+            "id": "17",
+            "x": 1650,
+            "y": 1450
+          },
+          {
+            "id": "18",
+            "x": 3225,
+            "y": 1450
+          },
+          {
+            "id": "19",
+            "x": 5150,
+            "y": 1450
+          },
+          {
+            "id": "20",
+            "x": 1300,
+            "y": 2100
+          },
+          {
+            "id": "21",
+            "x": 2000,
+            "y": 2100
+          },
+          {
+            "id": "22",
+            "x": 2700,
+            "y": 2100
+          },
+          {
+            "id": "23",
+            "x": 3750,
+            "y": 2100
+          },
+          {
+            "id": "24",
+            "x": 5500,
+            "y": 2100
+          },
+          {
+            "id": "25",
+            "x": 4800,
+            "y": 2100
+          },
+          {
+            "id": "26",
+            "x": 3400,
+            "y": 2750
+          },
+          {
+            "id": "27",
+            "x": 2700,
+            "y": 2750
+          },
+          {
+            "id": "28",
+            "x": 1300,
+            "y": 2750
+          },
+          {
+            "id": "29",
+            "x": 2000,
+            "y": 2750
+          },
+          {
+            "id": "30",
+            "x": 4800,
+            "y": 2750
+          },
+          {
+            "id": "31",
+            "x": 4100,
+            "y": 2750
+          },
+          {
+            "id": "32",
+            "x": 5500,
+            "y": 2750
+          },
+          {
+            "id": "33",
+            "x": 3400,
+            "y": 3450
+          },
+          {
+            "id": "34",
+            "x": 2700,
+            "y": 3450
+          }
+        ],
+        "externalContainerBoundariesVisible": false,
+        "key": "C3-Components",
+        "name": "Component View: ІС планування та моніторингу гірських походів - Hike API",
+        "order": 3,
+        "relationships": [
+          {
+            "id": "100"
+          },
+          {
+            "id": "63"
+          },
+          {
+            "id": "64"
+          },
+          {
+            "id": "65"
+          },
+          {
+            "id": "66",
+            "vertices": [
+              {
+                "x": 6570,
+                "y": 1600
+              }
+            ]
+          },
+          {
+            "id": "67"
+          },
+          {
+            "id": "68"
+          },
+          {
+            "id": "69"
+          },
+          {
+            "id": "70"
+          },
+          {
+            "id": "71"
+          },
+          {
+            "id": "72"
+          },
+          {
+            "id": "73"
+          },
+          {
+            "id": "74"
+          },
+          {
+            "id": "75"
+          },
+          {
+            "id": "76"
+          },
+          {
+            "id": "77"
+          },
+          {
+            "id": "78"
+          },
+          {
+            "id": "79"
+          },
+          {
+            "id": "80"
+          },
+          {
+            "id": "81"
+          },
+          {
+            "id": "82"
+          },
+          {
+            "id": "83"
+          },
+          {
+            "id": "84"
+          },
+          {
+            "id": "85"
+          },
+          {
+            "id": "86"
+          },
+          {
+            "id": "87"
+          },
+          {
+            "id": "88"
+          },
+          {
+            "id": "89"
+          },
+          {
+            "id": "90"
+          },
+          {
+            "id": "91"
+          },
+          {
+            "id": "92"
+          },
+          {
+            "id": "93"
+          },
+          {
+            "id": "94"
+          },
+          {
+            "id": "95"
+          },
+          {
+            "id": "96"
+          },
+          {
+            "id": "97"
+          },
+          {
+            "id": "98"
+          },
+          {
+            "id": "99"
+          }
+        ],
+        "title": "Діаграма компонентів контейнера Hike API"
+      }
+    ],
+    "configuration": {
+      "styles": {
+        "elements": [
+          {
+            "shape": "WebBrowser",
+            "tag": "Browser"
+          },
+          {
+            "background": "#b7d6f4",
+            "color": "#000000",
+            "tag": "Component"
+          },
+          {
+            "background": "#438dd5",
+            "tag": "Container"
+          },
+          {
+            "shape": "Cylinder",
+            "tag": "Database"
+          },
+          {
+            "background": "#ffffff",
+            "color": "#000000",
+            "tag": "Deployment Node"
+          },
+          {
+            "color": "#ffffff",
+            "tag": "Element"
+          },
+          {
+            "background": "#8b8b8b",
+            "tag": "External"
+          },
+          {
+            "background": "#e5e5e5",
+            "color": "#000000",
+            "tag": "Infrastructure Node"
+          },
+          {
+            "shape": "MobileDevicePortrait",
+            "tag": "Mobile"
+          },
+          {
+            "background": "#08427b",
+            "shape": "Person",
+            "tag": "Person"
+          },
+          {
+            "background": "#1168bd",
+            "tag": "Software System"
+          }
+        ],
+        "relationships": [
+          {
+            "style": "Dotted",
+            "tag": "Async"
+          },
+          {
+            "style": "Dashed",
+            "tag": "Relationship"
+          }
+        ]
+      },
+      "terminology": {
+        "component": "Компонент",
+        "container": "Контейнер",
+        "deploymentNode": "Вузол розгортання",
+        "infrastructureNode": "Інфраструктурний вузол",
+        "person": "Особа",
+        "relationship": "Зв'язок",
+        "softwareSystem": "Програмна система"
+      }
+    },
+    "containerViews": [
+      {
+        "dimensions": {
+          "width": 6400,
+          "height": 3000
+        },
+        "elements": [
+          {
+            "id": "1",
+            "x": 1450,
+            "y": 100
+          },
+          {
+            "id": "2",
+            "x": 2100,
+            "y": 100
+          },
+          {
+            "id": "3",
+            "x": 3150,
+            "y": 100
+          },
+          {
+            "id": "4",
+            "x": 3800,
+            "y": 100
+          },
+          {
+            "id": "5",
+            "x": 4450,
+            "y": 100
+          },
+          {
+            "id": "6",
+            "x": 5600,
+            "y": 800
+          },
+          {
+            "id": "7",
+            "x": 5600,
+            "y": 1700
+          },
+          {
+            "id": "8",
+            "x": 5600,
+            "y": 1250
+          },
+          {
+            "id": "9",
+            "x": 5600,
+            "y": 2150
+          },
+          {
+            "id": "10",
+            "x": 100,
+            "y": 1650
+          },
+          {
+            "id": "12",
+            "x": 1700,
+            "y": 900
+          },
+          {
+            "id": "13",
+            "x": 1000,
+            "y": 900
+          },
+          {
+            "id": "14",
+            "x": 3800,
+            "y": 900
+          },
+          {
+            "id": "15",
+            "x": 2750,
+            "y": 1600
+          },
+          {
+            "id": "33",
+            "x": 2500,
+            "y": 2350
+          },
+          {
+            "id": "34",
+            "x": 3250,
+            "y": 2350
+          }
+        ],
+        "externalSoftwareSystemBoundariesVisible": false,
+        "key": "C2-Containers",
+        "name": "Container View: ІС планування та моніторингу гірських походів",
+        "order": 2,
+        "relationships": [
+          {
+            "id": "47"
+          },
+          {
+            "id": "48"
+          },
+          {
+            "id": "49"
+          },
+          {
+            "id": "50"
+          },
+          {
+            "id": "51"
+          },
+          {
+            "id": "52"
+          },
+          {
+            "id": "53"
+          },
+          {
+            "id": "54"
+          },
+          {
+            "id": "55"
+          },
+          {
+            "id": "56"
+          },
+          {
+            "id": "57"
+          },
+          {
+            "id": "58"
+          },
+          {
+            "id": "59"
+          },
+          {
+            "id": "60"
+          },
+          {
+            "id": "61"
+          },
+          {
+            "id": "62"
+          },
+          {
+            "id": "63"
+          }
+        ],
+        "softwareSystemId": "11",
+        "title": "Діаграма контейнерів ІС планування та моніторингу гірських походів"
+      }
+    ],
+    "deploymentViews": [
+      {
+        "automaticLayout": {
+          "edgeSeparation": 50,
+          "nodeSeparation": 200,
+          "rankDirection": "TopBottom",
+          "rankSeparation": 250,
+          "vertices": true
+        },
+        "elements": [
+          {
+            "id": "101",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "102",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "103",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "105",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "106",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "107",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "108",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "109",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "110",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "111",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "112",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "115",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "116",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "117",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "119",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "120",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "121",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "123",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "124",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "environment": "Production",
+        "key": "Deployment-Production",
+        "name": "Deployment View: ІС планування та моніторингу гірських походів - Production",
+        "order": 5,
+        "relationships": [
+          {
+            "id": "104"
+          },
+          {
+            "id": "113"
+          },
+          {
+            "id": "114"
+          },
+          {
+            "id": "118"
+          },
+          {
+            "id": "122"
+          },
+          {
+            "id": "125"
+          },
+          {
+            "id": "126"
+          }
+        ],
+        "softwareSystemId": "11",
+        "title": "Діаграма розгортання, середовище Production"
+      }
+    ],
+    "dynamicViews": [
+      {
+        "dimensions": {
+          "height": 2400,
+          "width": 3500
+        },
+        "elementId": "11",
+        "elements": [
+          {
+            "id": "1",
+            "x": 0,
+            "y": 1050
+          },
+          {
+            "id": "6",
+            "x": 2750,
+            "y": 1900
+          },
+          {
+            "id": "10",
+            "x": 1250,
+            "y": 150
+          },
+          {
+            "id": "12",
+            "x": 800,
+            "y": 1100
+          },
+          {
+            "id": "15",
+            "x": 1700,
+            "y": 1100
+          },
+          {
+            "id": "33",
+            "x": 2750,
+            "y": 700
+          }
+        ],
+        "externalBoundariesVisible": false,
+        "key": "Dynamic-UC10",
+        "name": "Dynamic View: ІС планування та моніторингу гірських походів",
+        "order": 4,
+        "relationships": [
+          {
+            "description": "Активує сигнал SOS (ФормаSOS.активуватиSOS)",
+            "id": "47",
+            "order": "1",
+            "response": false
+          },
+          {
+            "description": "Надсилає SOS-запит (надіслатиSOS)",
+            "id": "53",
+            "order": "2",
+            "response": false
+          },
+          {
+            "description": "Читає активний похід і координати, зберігає SOS-звернення",
+            "id": "55",
+            "order": "3",
+            "response": false,
+            "vertices": [
+              {
+                "x": 2250,
+                "y": 700
+              }
+            ]
+          },
+          {
+            "description": "Перевіряє чинну згоду туриста (UC-11)",
+            "id": "55",
+            "order": "4",
+            "response": false
+          },
+          {
+            "description": "Передає SOS-повідомлення й отримує номер звернення",
+            "id": "57",
+            "order": "5",
+            "response": false
+          },
+          {
+            "description": "Позначає звернення переданим, додає запис аудиту, закриває звернення",
+            "id": "55",
+            "order": "6",
+            "response": false,
+            "vertices": [
+              {
+                "x": 2500,
+                "y": 1450
+              }
+            ]
+          },
+          {
+            "description": "Надсилає сповіщення про передачу координат",
+            "id": "62",
+            "order": "7",
+            "response": false
+          },
+          {
+            "description": "Доставляє push-сповіщення туристу",
+            "id": "63",
+            "order": "8",
+            "response": false
+          }
+        ],
+        "title": "Динамічна діаграма UC-10 «Надіслати сигнал SOS» (рівень контейнерів)"
+      }
+    ],
+    "systemContextViews": [
+      {
+        "automaticLayout": {
+          "edgeSeparation": 50,
+          "nodeSeparation": 50,
+          "rankDirection": "LeftRight",
+          "rankSeparation": 100,
+          "vertices": true
+        },
+        "elements": [
+          {
+            "id": "1",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "2",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "4",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "5",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "6",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "7",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "8",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "9",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "10",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "11",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "enterpriseBoundaryVisible": true,
+        "key": "C1-Context",
+        "name": "System Context View: ІС планування та моніторингу гірських походів",
+        "order": 1,
+        "relationships": [
+          {
+            "id": "35"
+          },
+          {
+            "id": "36"
+          },
+          {
+            "id": "37"
+          },
+          {
+            "id": "38"
+          },
+          {
+            "id": "39"
+          },
+          {
+            "id": "40"
+          },
+          {
+            "id": "41"
+          },
+          {
+            "id": "42"
+          },
+          {
+            "id": "43"
+          },
+          {
+            "id": "44"
+          },
+          {
+            "id": "45"
+          },
+          {
+            "id": "46"
+          }
+        ],
+        "softwareSystemId": "11",
+        "title": "Діаграма системного контексту ІС планування та моніторингу гірських походів"
+      }
+    ]
+  }
+}
